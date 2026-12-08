@@ -70,8 +70,9 @@ class DetoursPage extends Page
             ];
         }
 
-        // Keep locally stored detours editable after they have been removed from Omleidingennet.
-        foreach ($this->subpages() as $page) {
+        // Keep removed detours editable without adding stale local copies to filtered results.
+        $localPages = empty($search) && empty($status) && empty($areas) ? $this->subpages() : [];
+        foreach ($localPages as $page) {
             if (isset($remoteSlugs[$page->slug()])) {
                 continue;
             }
