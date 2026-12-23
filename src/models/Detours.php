@@ -71,7 +71,8 @@ class DetoursPage extends Page
         }
 
         // Keep removed detours editable without adding stale local copies to filtered results.
-        $localPages = empty($search) && empty($status) && empty($areas) ? $this->subpages() : [];
+        $isEditorRequest = in_array($this->kirby()->route()?->env(), ['panel', 'api'], true);
+        $localPages = $isEditorRequest && empty($search) && empty($status) && empty($areas) ? $this->subpages() : [];
         foreach ($localPages as $page) {
             if (isset($remoteSlugs[$page->slug()])) {
                 continue;
